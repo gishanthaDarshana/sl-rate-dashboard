@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SL AI Rate Forecast</title>
+
+<link rel="manifest" href="manifest.json">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#0f172a;
+    color:white;
+}
+header{
+    padding:20px;
+    background:#111827;
+    position:sticky;
+    top:0;
+}
+.container{
+    padding:20px;
+    max-width:1200px;
+    margin:auto;
+}
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+}
+.card{
+    background:#1e293b;
+    border-radius:16px;
+    padding:18px;
+}
+.label{
+    color:#9ca3af;
+    font-size:14px;
+}
+.value{
+    font-size:34px;
+    font-weight:bold;
+    margin-top:10px;
+}
+.chart{
+    background:#1e293b;
+    margin-top:20px;
+    border-radius:16px;
+    padding:20px;
+}
+ul{
+    line-height:1.8;
+}
+button{
+    padding:10px 14px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+.green{
+    background:#10b981;
+    color:white;
+}
+.red{
+    background:#ef4444;
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🇱🇰 Sri Lanka AI Interest Forecast</h1>
+<div>Live-ready economic intelligence dashboard</div>
+</header>
+
+<div class="container">
+
+<div class="cards">
+    <div class="card">
+        <div class="label">CBSL Policy Rate</div>
+        <div class="value" id="policy">8.00%</div>
+    </div>
+
+    <div class="card">
+        <div class="label">Treasury Bill Yield</div>
+        <div class="value" id="tbill">8.25%</div>
+    </div>
+
+    <div class="card">
+        <div class="label">Predicted 6M Lending</div>
+        <div class="value" id="six">11.92%</div>
+    </div>
+
+    <div class="card">
+        <div class="label">Predicted 12M Lending</div>
+        <div class="value" id="year">11.30%</div>
+    </div>
+
+    <div class="card">
+        <div class="label">Estimated FD Rate</div>
+        <div class="value" id="fd">8.75%</div>
+    </div>
+</div>
+
+<div class="chart">
+    <h2>Forecast Trend</h2>
+    <canvas id="forecastChart"></canvas>
+</div>
+
+<div class="chart">
+    <h2>AI Economic Signals</h2>
+    <ul id="signals">
+        <li>Inflation stable</li>
+        <li>Liquidity improving</li>
+        <li>Government borrowing moderate</li>
+        <li>Rupee pressure reduced</li>
+    </ul>
+
+    <button class="green" onclick="refreshData()">Refresh Forecast</button>
+</div>
+
+</div>
+
+<script>
+
+async function refreshData(){
+
+    // Future upgrade:
+    // Connect live APIs here:
+    //
+    // CBSL
+    // Treasury Auctions
+    // Exchange Rates
+    // Inflation APIs
+    // IMF news feeds
+
+    const policyRate = 8.0;
+    const inflation = 4.8;
+    const tbill = 8.25;
+    const risk = 4.2;
+
+    const six =
+        (policyRate * 0.45) +
+        (inflation * 0.30) +
+        (risk * 0.35) + 4;
+
+    const year =
+        (policyRate * 0.40) +
+        (inflation * 0.32) +
+        (risk * 0.28) + 3.7;
+
+    const fd = six - 3;
+
+    document.getElementById("policy").innerText =
+        policyRate.toFixed(2) + "%";
+
+    document.getElementById("tbill").innerText =
+        tbill.toFixed(2) + "%";
+
+    document.getElementById("six").innerText =
+        six.toFixed(2) + "%";
+
+    document.getElementById("year").innerText =
+        year.toFixed(2) + "%";
+
+    document.getElementById("fd").innerText =
+        fd.toFixed(2) + "%";
+}
+
+const ctx = document.getElementById('forecastChart');
+
+new Chart(ctx, {
+    type:'line',
+    data:{
+        labels:[
+            'Current',
+            '3 Months',
+            '6 Months',
+            '9 Months',
+            '12 Months'
+        ],
+        datasets:[{
+            label:'Predicted Lending Rate',
+            data:[11.2,11.5,11.9,11.7,11.3],
+            tension:0.3
+        }]
+    },
+    options:{
+        responsive:true
+    }
+});
+
+refreshData();
+
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('service-worker.js');
+}
+
+</script>
+
+</body>
+</html>
